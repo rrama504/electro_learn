@@ -1,0 +1,305 @@
+{
+  "name": "ESP32 Development Board",
+  "description": "A powerful, low-cost microcontroller with integrated Wi-Fi and Bluetooth capabilities, perfect for IoT projects.",
+  "image": "/images/esp32-board.jpg",
+  "pinoutImage": "/images/esp32-pinout.png",
+  "specifications": {
+    "processor": "Xtensa dual-core 32-bit LX6",
+    "clock": "Up to 240 MHz",
+    "memory": "520 KB SRAM",
+    "flash": "4 MB",
+    "connectivity": "Wi-Fi 802.11 b/g/n, Bluetooth 4.2",
+    "gpio": "34 programmable GPIOs",
+    "adc": "18 channels, 12-bit SAR ADC",
+    "dac": "2 channels, 8-bit DAC",
+    "uart": "3 UART interfaces",
+    "i2c": "2 I2C interfaces",
+    "spi": "4 SPI interfaces"
+  },
+  "components": [
+    {
+      "name": "ESP32-WROOM-32 Module",
+      "function": "Main microcontroller with integrated Wi-Fi and Bluetooth",
+      "datasheetLink": "https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32_datasheet_en.pdf"
+    },
+    {
+      "name": "CP2102 USB-to-UART Bridge",
+      "function": "Enables USB communication for programming and debugging",
+      "datasheetLink": "https://www.silabs.com/documents/public/data-sheets/CP2102-9.pdf"
+    },
+    {
+      "name": "AMS1117-3.3 Voltage Regulator",
+      "function": "Converts 5V USB power to 3.3V for the ESP32",
+      "datasheetLink": "http://www.advanced-monolithic.com/pdf/ds1117.pdf"
+    },
+    {
+      "name": "Reset & Boot Buttons",
+      "function": "Reset button restarts the chip, Boot button enables programming mode",
+      "datasheetLink": "#"
+    },
+    {
+      "name": "LED Indicators",
+      "function": "Power LED and programmable user LED (GPIO 2)",
+      "datasheetLink": "#"
+    }
+  ],
+  "exampleCode": "// Blink LED Example for ESP32\n// Connect LED to GPIO 2 (built-in LED)\n\nconst int ledPin = 2;\n\nvoid setup() {\n  // Initialize serial communication\n  Serial.begin(115200);\n  \n  // Set LED pin as output\n  pinMode(ledPin, OUTPUT);\n  \n  Serial.println(\"ESP32 LED Blink Starting...\");\n}\n\nvoid loop() {\n  // Turn LED on\n  digitalWrite(ledPin, HIGH);\n  Serial.println(\"LED ON\");\n  delay(1000); // Wait 1 second\n  \n  // Turn LED off\n  digitalWrite(ledPin, LOW);\n  Serial.println(\"LED OFF\");\n  delay(1000); // Wait 1 second\n}",
+  "features": [
+    "Dual-core processor for multitasking",
+    "Built-in Wi-Fi for IoT connectivity",
+    "Bluetooth Classic and BLE support",
+    "Low power consumption modes",
+    "Rich peripheral interfaces",
+    "Arduino IDE compatible",
+    "MicroPython support"
+  ],
+  "useCases": [
+    "IoT sensor networks",
+    "Home automation",
+    "Wearable devices",
+    "Wireless communication projects",
+    "Smart appliances",
+    "Data logging systems"
+  ],
+  "modelPath": "/data/models/ESP32C6.glb",
+  "hotspots": [
+    {
+      "id": "hotspot-5v",
+      "name": "5V Power Pin",
+      "description": "5V power supply pin. Can be used to power external components. Maximum current: 600mA. Do not exceed 6V input.",
+      "position": "-0.04m 0.01m 0.03m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-3v3",
+      "name": "3.3V Power Pin",
+      "description": "3.3V regulated power output. Maximum current: 600mA. Use this to power 3.3V sensors and modules.",
+      "position": "-0.04m 0.01m 0.025m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-gnd-1",
+      "name": "Ground (GND)",
+      "description": "Ground pin. Connect to ground of external circuits. Multiple GND pins are available on the board.",
+      "position": "-0.04m 0.01m 0.02m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-gpio0",
+      "name": "GPIO 0",
+      "description": "General Purpose I/O pin. Also used as Boot button during startup. Can be used for digital input/output, PWM, and I2C (SDA).",
+      "position": "-0.04m 0.01m 0.015m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-gpio1",
+      "name": "GPIO 1",
+      "description": "General Purpose I/O pin. Used for UART0 TX (Serial transmit). Can be used for digital I/O and PWM.",
+      "position": "-0.04m 0.01m 0.01m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-gpio2",
+      "name": "GPIO 2",
+      "description": "General Purpose I/O pin. Connected to built-in LED. Can be used for digital I/O, PWM, and I2C (SDA).",
+      "position": "-0.04m 0.01m 0.005m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-gpio3",
+      "name": "GPIO 3",
+      "description": "General Purpose I/O pin. Used for UART0 RX (Serial receive). Can be used for digital I/O and PWM.",
+      "position": "-0.04m 0.01m 0m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-gpio4",
+      "name": "GPIO 4",
+      "description": "General Purpose I/O pin. Can be used for digital input/output, PWM, ADC2 (Channel 0), and I2C (SDA).",
+      "position": "-0.04m 0.01m -0.005m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-gpio5",
+      "name": "GPIO 5",
+      "description": "General Purpose I/O pin. Can be used for digital I/O, PWM, ADC2 (Channel 1), and I2C (SCL).",
+      "position": "-0.04m 0.01m -0.01m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-gpio12",
+      "name": "GPIO 12",
+      "description": "General Purpose I/O pin. Can be used for digital I/O, PWM, ADC2 (Channel 5), and SPI (MISO). Boot strapping pin - keep HIGH during boot.",
+      "position": "-0.04m 0.01m -0.015m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-gpio13",
+      "name": "GPIO 13",
+      "description": "General Purpose I/O pin. Can be used for digital input/output, PWM, ADC2 (Channel 4), and SPI (MOSI). Great for connecting sensors and actuators.",
+      "position": "-0.04m 0.01m -0.02m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-gpio14",
+      "name": "GPIO 14",
+      "description": "General Purpose I/O pin. Can be used for digital I/O, PWM, ADC2 (Channel 6), and SPI (CLK).",
+      "position": "-0.04m 0.01m -0.025m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-gpio15",
+      "name": "GPIO 15",
+      "description": "General Purpose I/O pin. Can be used for digital I/O, PWM, ADC2 (Channel 3), and SPI (CS). Boot strapping pin - keep HIGH during boot.",
+      "position": "-0.04m 0.01m -0.03m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-gpio16",
+      "name": "GPIO 16",
+      "description": "General Purpose I/O pin. Can be used for digital I/O, PWM, and UART2 RX.",
+      "position": "0.04m 0.01m 0.03m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-gpio17",
+      "name": "GPIO 17",
+      "description": "General Purpose I/O pin. Can be used for digital I/O, PWM, and UART2 TX.",
+      "position": "0.04m 0.01m 0.025m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-gpio18",
+      "name": "GPIO 18",
+      "description": "General Purpose I/O pin. Can be used for digital I/O, PWM, and SPI (CLK).",
+      "position": "0.04m 0.01m 0.02m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-gpio19",
+      "name": "GPIO 19",
+      "description": "General Purpose I/O pin. Can be used for digital I/O, PWM, and SPI (MISO).",
+      "position": "0.04m 0.01m 0.015m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-gpio21",
+      "name": "GPIO 21",
+      "description": "General Purpose I/O pin. Can be used for digital I/O, PWM, ADC1 (Channel 0), and I2C (SDA).",
+      "position": "0.04m 0.01m 0.01m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-gpio22",
+      "name": "GPIO 22",
+      "description": "General Purpose I/O pin. Can be used for digital I/O, PWM, ADC1 (Channel 4), and I2C (SCL).",
+      "position": "0.04m 0.01m 0.005m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-gpio23",
+      "name": "GPIO 23",
+      "description": "General Purpose I/O pin. Can be used for digital I/O, PWM, ADC1 (Channel 5), and SPI (MOSI).",
+      "position": "0.04m 0.01m 0m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-gpio25",
+      "name": "GPIO 25",
+      "description": "General Purpose I/O pin. Can be used for digital I/O, PWM, ADC2 (Channel 8), and DAC (Channel 1).",
+      "position": "0.04m 0.01m -0.005m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-gpio26",
+      "name": "GPIO 26",
+      "description": "General Purpose I/O pin. Can be used for digital I/O, PWM, ADC2 (Channel 9), and DAC (Channel 2).",
+      "position": "0.04m 0.01m -0.01m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-gpio27",
+      "name": "GPIO 27",
+      "description": "General Purpose I/O pin. Can be used for digital I/O, PWM, and ADC2 (Channel 7).",
+      "position": "0.04m 0.01m -0.015m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-gpio32",
+      "name": "GPIO 32",
+      "description": "General Purpose I/O pin. Can be used for digital I/O, PWM, and ADC1 (Channel 4). Input only - cannot output.",
+      "position": "0.04m 0.01m -0.02m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-gpio33",
+      "name": "GPIO 33",
+      "description": "General Purpose I/O pin. Can be used for digital I/O, PWM, and ADC1 (Channel 5). Input only - cannot output.",
+      "position": "0.04m 0.01m -0.025m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-gpio34",
+      "name": "GPIO 34",
+      "description": "General Purpose Input pin. Can be used for digital input and ADC1 (Channel 6). Input only - cannot output or use PWM.",
+      "position": "0.04m 0.01m -0.03m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-gpio35",
+      "name": "GPIO 35",
+      "description": "General Purpose Input pin. Can be used for digital input and ADC1 (Channel 7). Input only - cannot output or use PWM.",
+      "position": "0.04m 0.01m -0.035m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-reset",
+      "name": "Reset Button",
+      "description": "Reset button. Pressing this button restarts the ESP32 microcontroller. All running programs stop and the board reboots from the beginning.",
+      "position": "0.02m 0.02m 0.025m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-boot",
+      "name": "Boot Button",
+      "description": "Boot button (GPIO 0). Hold this button while pressing Reset to enter bootloader mode for uploading new programs. Used for programming the ESP32.",
+      "position": "0.02m 0.02m 0.02m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-usb",
+      "name": "USB Port",
+      "description": "Micro USB port. Used for powering the board (5V) and for programming/communication via USB-to-UART bridge (CP2102). Connect to computer for programming.",
+      "position": "-0.02m 0.02m 0.03m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-led",
+      "name": "Built-in LED",
+      "description": "Built-in LED connected to GPIO 2. Can be controlled programmatically. Lights up when GPIO 2 is set to HIGH. Useful for debugging and status indication.",
+      "position": "0.01m 0.02m 0.015m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-module",
+      "name": "ESP32-WROOM-32 Module",
+      "description": "Main ESP32-WROOM-32 microcontroller module. Contains dual-core 32-bit processor, Wi-Fi, Bluetooth, and all the processing power. This is the brain of the board.",
+      "position": "0m 0.05m 0m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-regulator",
+      "name": "Voltage Regulator",
+      "description": "AMS1117-3.3V voltage regulator. Converts 5V from USB to 3.3V required by the ESP32. Maximum output current: 1A. Provides stable power to the microcontroller.",
+      "position": "0.03m 0.02m -0.02m",
+      "normal": "0m 1m 0m"
+    },
+    {
+      "id": "hotspot-uart",
+      "name": "CP2102 USB-to-UART",
+      "description": "CP2102 USB-to-UART bridge chip. Enables communication between your computer and ESP32 for programming and serial debugging. Converts USB signals to UART.",
+      "position": "-0.03m 0.02m 0.02m",
+      "normal": "0m 1m 0m"
+    }
+  ]
+}
