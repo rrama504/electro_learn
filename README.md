@@ -1,73 +1,99 @@
-# Welcome to your Lovable project
+# ElectroLearn Hub
 
-## Project info
+An interactive educational platform for learning electronics and microcontroller development with 3D model visualization, detailed pinout diagrams, and comprehensive documentation.
 
-**URL**: https://lovable.dev/projects/18cea726-3912-4723-84bc-048a0645d5cb
+## 🚀 Features
 
-## How can I edit this code?
+- **Interactive 3D Models**: Explore development boards in 3D with clickable hotspots
+- **Keyboard Navigation**: Press number keys (1-9) or arrow keys to navigate pins
+- **Detailed Pinouts**: Complete pin information with functions and usage
+- **Code Examples**: Ready-to-use code snippets for common tasks
+- **Component Documentation**: Detailed specs and datasheet links
+- **Modern UI**: Beautiful, responsive design with smooth animations
 
-There are several ways of editing your application.
+## 🛠️ Technologies
 
-**Use Lovable**
+- **React 18** - UI framework
+- **TypeScript** - Type safety
+- **Vite** - Build tool
+- **Tailwind CSS** - Styling
+- **shadcn/ui** - UI components
+- **Google Model Viewer** - 3D model rendering
+- **React Router** - Navigation
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/18cea726-3912-4723-84bc-048a0645d5cb) and start prompting.
+## 📦 Installation
 
-Changes made via Lovable will be committed automatically to this repo.
+```bash
+# Clone the repository
+git clone https://github.com/rrama504/electro_learn.git
 
-**Use your preferred IDE**
+# Navigate to project directory
+cd electro_learn
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+# Install dependencies
+npm install
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Start development server
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+## 🎮 Usage
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### Keyboard Controls
+- **1-9**: Jump to specific pin/component
+- **Arrow Keys**: Navigate between pins
+- **ESC**: Clear selection
+- **Click**: Select pin to view details
 
-**Use GitHub Codespaces**
+### Adding New Devices
+1. Create a JSON file in `public/data/` (e.g., `arduino.json`)
+2. Add device information following the ESP32 example
+3. Add 3D model to `public/data/models/`
+4. Update `DeviceGallery.tsx` to include the new device
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## 📁 Project Structure
 
-## What technologies are used for this project?
+```
+electro_learn/
+├── public/
+│   ├── data/
+│   │   ├── esp32.json          # Device data
+│   │   └── models/
+│   │       └── ESP32C6.glb     # 3D models
+│   └── images/                  # Pinout diagrams
+├── src/
+│   ├── components/
+│   │   ├── ModelViewer.tsx     # 3D model viewer
+│   │   ├── DeviceCard.tsx      # Device cards
+│   │   └── ui/                  # shadcn components
+│   └── pages/
+│       ├── Home.tsx
+│       ├── DeviceGallery.tsx
+│       └── DeviceDetail.tsx
+└── package.json
+```
 
-This project is built with:
+## 🎯 Current Devices
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+- **ESP32 Development Board** - Full documentation with 3D model and interactive hotspots
 
-## How can I deploy this project?
+## 🤝 Contributing
 
-Simply open [Lovable](https://lovable.dev/projects/18cea726-3912-4723-84bc-048a0645d5cb) and click on Share -> Publish.
+Contributions are welcome! Feel free to:
+- Add new development boards
+- Improve documentation
+- Enhance UI/UX
+- Add new features
 
-## Can I connect a custom domain to my Lovable project?
+## 📝 License
 
-Yes, you can!
+This project is open source and available for educational purposes.
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## 🔗 Links
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+- **GitHub**: https://github.com/rrama504/electro_learn
+- **Live Demo**: (Add your deployment URL here)
+
+---
+
+Made with ❤️ for electronics enthusiasts
